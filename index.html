@@ -38,15 +38,15 @@
   .btn-teal{background:#0f766e;color:#fff}
 
   .tabs{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
     gap:10px;margin-top:14px;
   }
   .tab{
     border:3px solid #fbcfe8;background:#fff;color:#831843;
-    border-radius:18px;padding:14px 8px;font-weight:900;font-size:15px;
+    border-radius:18px;padding:14px 8px;font-weight:900;font-size:14px;
     cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;
   }
-  .tab .ic{font-size:28px}
+  .tab .ic{font-size:26px}
   .tab.active{background:#ec4899;border-color:#be185d;color:#fff;transform:translateY(-2px)}
 
   .card{
@@ -137,7 +137,7 @@
 <div class="wrap">
   <div class="top">
     <div class="title">🌸 عالم فجر الجميل</div>
-    <div class="sub">قصص ومؤثرات • أصوات وأنماط • مصمم صغير • مهام البيت • عدّ باللمس</div>
+    <div class="sub">قصص ومؤثرات • أصدقاء الحروف • أنماط • مصمم صغير • مهام البيت • عدّ باللمس</div>
     <div class="pills">
       <span class="pill" id="starsTxt">⭐ ٠</span>
       <span class="pill" id="stampsTxt">💖 الأختام: ٠</span>
@@ -162,6 +162,7 @@
   var KEY = "fajr_world_state_v1";
   var TABS = [
     {id:"stories", icon:"📖", name:"صندوق القصص"},
+    {id:"letters", icon:"🔤", name:"أصدقاء الحروف"},
     {id:"patterns", icon:"🎵", name:"الأصوات والأنماط"},
     {id:"designer", icon:"🎨", name:"المصمم الصغير"},
     {id:"missions", icon:"🏠", name:"مهام البيت"},
@@ -191,6 +192,14 @@
     }
   ];
 
+  var LETTERS = [
+    {ch:"أ", word:"أرنب", em:"🐇", opts:["أ","ب","م"]},
+    {ch:"ب", word:"بطة", em:"🦆", opts:["س","ب","ن"]},
+    {ch:"ت", word:"تفاحة", em:"🍎", opts:["ف","ت","ق"]},
+    {ch:"ن", word:"نجمة", em:"⭐", opts:["م","ن","أ"]},
+    {ch:"ف", word:"فراشة", em:"🦋", opts:["ب","ف","س"]}
+  ];
+
   var PATTERNS = [
     {seq:["☀️","🌙","☀️"], ans:"🌙", opts:["🌙","🍎","🚗"]},
     {seq:["🍎","🍌","🍎"], ans:"🍌", opts:["🍌","⭐","🐶"]},
@@ -209,7 +218,7 @@
   function rand(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
 
   function loadState(){
-    var base = {stars:0, sound:true, tab:"stories", missions:{}, storyIdx:0, patIdx:0};
+    var base = {stars:0, sound:true, tab:"stories", missions:{}, storyIdx:0, patIdx:0, letIdx:0};
     try{
       var s = JSON.parse(localStorage.getItem(KEY));
       if(s && typeof s === "object") base = Object.assign(base, s);
@@ -352,6 +361,29 @@
           }else{
             b.classList.add("try"); gentle();
             setMsg("نجرّب مرة ثانية معاً يا فجر 💛","try");
+          }
+        };
+        ob.appendChild(b);
+      });
+
+    }else if(tab === "letters"){
+      var L = LETTERS[state.letIdx % LETTERS.length];
+      box.innerHTML = "<div class='q-title'>🔤 أين حرف <span style='color:#db2777;font-size:30px'>" + L.ch + "</span> صديق " + L.word + " (" + L.em + ")؟</div>"
+        + "<div class='big-grid' id='opts'></div>";
+      var ob = document.getElementById("opts");
+      L.opts.forEach(function(ch){
+        var b = document.createElement("button"); b.type = "button"; b.className = "big-btn";
+        b.innerHTML = "<span style='font-size:44px;font-weight:900;color:#831843'>" + ch + "</span>";
+        b.onclick = function(){
+          if(ch === L.ch){
+            b.classList.add("good"); yay(); state.stars += 1;
+            state.letIdx = (state.letIdx + 1) % LETTERS.length;
+            saveState(); renderTop();
+            setMsg("أحسنتِ يا فجر! وجدتِ حرف " + L.ch + " 🌸","ok");
+            setTimeout(function(){ setMsg("",""); renderGame(); }, 950);
+          }else{
+            b.classList.add("try"); gentle();
+            setMsg("ننظر بهدوء إلى شكل الحرف ونجرّب مرة ثانية 💛","try");
           }
         };
         ob.appendChild(b);
