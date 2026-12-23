@@ -34,6 +34,7 @@
   }
   .btn:active{transform:scale(.96)}
   .btn-pink{background:#db2777;color:#fff}
+  .btn-purple{background:#9333ea;color:#fff}
   .btn-teal{background:#0f766e;color:#fff}
 
   .tabs{
@@ -57,6 +58,26 @@
     background:#fdf2f8;border:2px dashed #f472b6;border-radius:18px;
     padding:16px;font-size:20px;font-weight:700;line-height:1.7;margin:10px auto;max-width:640px;
   }
+
+  /* لوحة مخرج المؤثرات الصوتية */
+  .sfx-panel{
+    background:#f0f9ff;border:2.5px solid #bae6fd;border-radius:20px;
+    padding:14px;margin:14px auto;max-width:640px;
+  }
+  .sfx-title{font-size:16px;font-weight:900;color:#0369a1;margin-bottom:10px}
+  .sfx-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+    gap:8px;
+  }
+  .sfx-btn{
+    border:2px solid #7dd3fc;background:#fff;color:#0c4a6e;
+    border-radius:16px;padding:12px 6px;font-weight:900;font-size:14px;
+    cursor:pointer;font-family:inherit;display:flex;flex-direction:column;
+    align-items:center;gap:4px;box-shadow:0 2px 6px rgba(2,132,199,.08);
+  }
+  .sfx-btn:active{transform:scale(.94);background:#e0f2fe}
+  .sfx-btn .em{font-size:26px}
+
   .big-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
   .big-btn{
     border:3px solid #cbd5e1;background:#f8fafc;border-radius:20px;
@@ -116,7 +137,7 @@
 <div class="wrap">
   <div class="top">
     <div class="title">🌸 عالم فجر الجميل</div>
-    <div class="sub">قصص • أصوات وأنماط • مصمم صغير • مهام البيت • عدّ باللمس</div>
+    <div class="sub">قصص ومؤثرات • أصوات وأنماط • مصمم صغير • مهام البيت • عدّ باللمس</div>
     <div class="pills">
       <span class="pill" id="starsTxt">⭐ ٠</span>
       <span class="pill" id="stampsTxt">💖 الأختام: ٠</span>
@@ -150,7 +171,7 @@
   var STORIES = [
     {
       title:"رحلة الحديقة",
-      text:"ذهبت فجر إلى الحديقة الجميلة، ورأت فراشة صفراء تطير فوق الورد. كم تفاحة حمراء تريد أن تقطف؟",
+      text:"ذهبت فجر إلى الحديقة الجميلة، ورأت فراشة صفراء تطير فوق الورد. جرّبي أصوات الحديقة، ثم اختاري ما تقطفه فجر:",
       opts:[{em:"🍎",lbl:"تفاحة واحدة",ok:true},{em:"🚗",lbl:"سيارة سباق",ok:false},{em:"🛋️",lbl:"كنبة",ok:false}]
     },
     {
@@ -160,12 +181,12 @@
     },
     {
       title:"سماء النجوم",
-      text:"في الليل نظرت فجر من النافذة فرأت السماء تلمع. ماذا نرى في السماء ليلاً؟",
+      text:"في الليل نظرت فجر من النافذة فرأت السماء تلمع. جرّبي صوت المطر أو الرنة السحرية، ثم اختاري:",
       opts:[{em:"🌙",lbl:"قمر ونجوم",ok:true},{em:"🐟",lbl:"سمكة",ok:false},{em:"🌳",lbl:"شجرة",ok:false}]
     },
     {
       title:"طريق السفر",
-      text:"عندما نسافر بالسيارة، نربط حزام الأمان وننشد معاً. ما الشيء الذي يمشي على الطريق؟",
+      text:"عندما نسافر بالسيارة، نربط حزام الأمان وننشد معاً. جرّبي صوت السيارة، ثم اختاري:",
       opts:[{em:"🚙",lbl:"سيارة",ok:true},{em:"⛵",lbl:"قارب",ok:false},{em:"🛏️",lbl:"سرير",ok:false}]
     }
   ];
@@ -199,18 +220,71 @@
   var state = loadState();
   var audioCtx = null;
 
-  function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-  function beep(freq,dur){
-    if(!state.sound) return;
+  function ensureAudio(){
+    if(!state.sound) return null;
     try{
       if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(.12, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + dur);
-      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+      if(audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }catch(e){ return null; }
+  }
+
+  function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function beep(freq,dur,type){
+    var ctx = ensureAudio(); if(!ctx) return;
+    try{
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(.12, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
     }catch(e){}
   }
+
+  // مؤثرات صوتية حرة (مخرج المؤثرات)
+  function playRain(){
+    var ctx = ensureAudio(); if(!ctx) return;
+    var len = ctx.sampleRate * 0.7;
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for(var i=0;i<len;i++) data[i] = (Math.random()*2 - 1) * 0.35;
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var flt = ctx.createBiquadFilter(); flt.type = "bandpass"; flt.frequency.value = 1100;
+    var g = ctx.createGain(); g.gain.setValueAtTime(.18, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + 0.7);
+    src.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    src.start(); src.stop(ctx.currentTime + 0.7);
+  }
+  function playSteps(){
+    [0,180,360].forEach(function(ms,i){
+      setTimeout(function(){ beep(i%2===0?140:120, 0.08, "triangle"); }, ms);
+    });
+  }
+  function playWhistle(){
+    var ctx = ensureAudio(); if(!ctx) return;
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(750, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.25);
+    g.gain.setValueAtTime(.1, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + 0.3);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.3);
+  }
+  function playCar(){
+    beep(390, 0.14, "sawtooth");
+    setTimeout(function(){ beep(460, 0.16, "sawtooth"); }, 170);
+  }
+  function playBird(){
+    [0,140,290].forEach(function(ms){
+      setTimeout(function(){ beep(rand(1200,1700), 0.08, "sine"); }, ms);
+    });
+  }
+  function playMagic(){
+    [523,659,784,1046].forEach(function(f,i){
+      setTimeout(function(){ beep(f, 0.14, "sine"); }, i*80);
+    });
+  }
+
   function yay(){ beep(523,.12); setTimeout(function(){beep(659,.12);},110); setTimeout(function(){beep(784,.2);},220); }
   function gentle(){ beep(330,.16); }
 
@@ -243,7 +317,29 @@
       var st = STORIES[state.storyIdx % STORIES.length];
       box.innerHTML = "<div class='q-title'>📖 " + st.title + "</div>"
         + "<div class='q-story'>" + st.text + "</div>"
-        + "<div class='big-grid' id='opts'></div>";
+        + "<div class='sfx-panel'>"
+        + "<div class='sfx-title'>🎬 مخرج المؤثرات: اضغطي لتضيفي أصواتاً للمشهد!</div>"
+        + "<div class='sfx-grid'>"
+        + "<button class='sfx-btn' id='sfxRain' type='button'><span class='em'>🌧️</span><span>مطر</span></button>"
+        + "<button class='sfx-btn' id='sfxSteps' type='button'><span class='em'>👣</span><span>خطوات</span></button>"
+        + "<button class='sfx-btn' id='sfxWhistle' type='button'><span class='em'>🎶</span><span>صفير</span></button>"
+        + "<button class='sfx-btn' id='sfxCar' type='button'><span class='em'>🚗</span><span>سيارة</span></button>"
+        + "<button class='sfx-btn' id='sfxBird' type='button'><span class='em'>🐦</span><span>عصافير</span></button>"
+        + "<button class='sfx-btn' id='sfxMagic' type='button'><span class='em'>✨</span><span>سحر</span></button>"
+        + "</div></div>"
+        + "<div class='big-grid' id='opts'></div>"
+        + "<div class='pills' style='margin-top:14px'><button class='btn btn-purple' id='nextStoryBtn' type='button'>القصة التالية ⬅️</button></div>";
+
+      document.getElementById("sfxRain").onclick = playRain;
+      document.getElementById("sfxSteps").onclick = playSteps;
+      document.getElementById("sfxWhistle").onclick = playWhistle;
+      document.getElementById("sfxCar").onclick = playCar;
+      document.getElementById("sfxBird").onclick = playBird;
+      document.getElementById("sfxMagic").onclick = playMagic;
+      document.getElementById("nextStoryBtn").onclick = function(){
+        state.storyIdx += 1; setMsg("",""); saveState(); renderGame();
+      };
+
       var ob = document.getElementById("opts");
       st.opts.forEach(function(op){
         var b = document.createElement("button"); b.type = "button"; b.className = "big-btn";
