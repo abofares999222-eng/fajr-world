@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ec4899">
+<meta name="author" content="الأستاذ عيسى الحربي — مجمع الجهراء التعليمي">
+<title>عالم فجر الجميل</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:12px;
+    font-family:Tahoma,Arial,sans-serif;
+    background:linear-gradient(180deg,#fdf2f8 0%,#f0f9ff 100%);
+    color:#1e293b;direction:rtl;text-align:center;min-height:100vh;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  .top{
+    background:linear-gradient(135deg,#ec4899,#a855f7);
+    color:#fff;border-radius:24px;padding:18px;
+    box-shadow:0 8px 20px rgba(236,72,153,.22);
+  }
+  .title{font-size:28px;font-weight:900;margin:0}
+  .sub{font-size:14px;font-weight:700;opacity:.95;margin-top:4px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+  .pill{
+    background:#fef08a;color:#713f12;font-weight:900;
+    padding:7px 14px;border-radius:999px;font-size:15px;
+  }
+  .btn{
+    border:none;border-radius:16px;padding:10px 16px;
+    font-weight:900;font-size:15px;cursor:pointer;font-family:inherit;
+    background:#fff;color:#1e293b;box-shadow:0 3px 8px rgba(15,23,42,.08);
+  }
+  .btn:active{transform:scale(.96)}
+  .btn-pink{background:#db2777;color:#fff}
+  .btn-teal{background:#0f766e;color:#fff}
+
+  .tabs{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:10px;margin-top:14px;
+  }
+  .tab{
+    border:3px solid #fbcfe8;background:#fff;color:#831843;
+    border-radius:18px;padding:14px 8px;font-weight:900;font-size:15px;
+    cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
+  .tab .ic{font-size:28px}
+  .tab.active{background:#ec4899;border-color:#be185d;color:#fff;transform:translateY(-2px)}
+
+  .card{
+    background:#fff;border-radius:24px;padding:20px;margin-top:14px;
+    border:3px solid #e2e8f0;box-shadow:0 6px 16px rgba(15,23,42,.05);
+  }
+  .q-title{font-size:22px;font-weight:900;color:#831843;margin-bottom:10px}
+  .q-story{
+    background:#fdf2f8;border:2px dashed #f472b6;border-radius:18px;
+    padding:16px;font-size:20px;font-weight:700;line-height:1.7;margin:10px auto;max-width:640px;
+  }
+  .big-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+  .big-btn{
+    border:3px solid #cbd5e1;background:#f8fafc;border-radius:20px;
+    padding:18px 12px;font-size:22px;font-weight:900;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:8px;min-height:110px;justify-content:center;
+  }
+  .big-btn .em{font-size:40px}
+  .big-btn.good{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .big-btn.try{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+
+  .pattern-row{
+    display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:14px 0;font-size:42px;background:#f0f9ff;padding:14px;border-radius:18px;border:2px solid #bae6fd;
+  }
+  .slot-q{
+    width:62px;height:62px;border-radius:16px;border:3px dashed #0284c7;
+    background:#fff;display:inline-flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:900;color:#0284c7;
+  }
+
+  .stage-box{
+    min-height:150px;background:#f0fdf4;border:3px dashed #4ade80;
+    border-radius:20px;padding:14px;margin:12px auto;max-width:560px;
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-size:42px;
+  }
+  .compare-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+  .cmp-card{
+    background:#fffbeb;border:3px solid #fcd34d;border-radius:20px;padding:14px;
+    cursor:pointer;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  }
+  .cmp-card .items{font-size:32px;line-height:1.4}
+  .cmp-card.good{background:#dcfce7;border-color:#16a34a}
+  .cmp-card.try{background:#fef3c7;border-color:#f59e0b}
+
+  .mission-list{display:flex;flex-direction:column;gap:10px;max-width:560px;margin:12px auto}
+  .mission-item{
+    border:3px solid #e9d5ff;background:#faf5ff;border-radius:18px;padding:14px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    font-size:18px;font-weight:900;cursor:pointer;
+  }
+  .mission-item.done{background:#dcfce7;border-color:#16a34a;color:#14532d}
+  .stamp{font-size:28px}
+
+  .msg{font-size:20px;font-weight:900;min-height:32px;margin-top:14px}
+  .msg.ok{color:#15803d}
+  .msg.try{color:#b45309}
+
+  .footer{
+    margin:16px auto 4px;padding:10px 14px;border-radius:14px;
+    background:rgba(255,255,255,.88);border:1.5px solid #fbcfe8;
+    font-size:12px;font-weight:700;color:#475569;
+  }
+  .footer strong{color:#be185d}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="title">🌸 عالم فجر الجميل</div>
+    <div class="sub">قصص • أصوات وأنماط • مصمم صغير • مهام البيت • عدّ باللمس</div>
+    <div class="pills">
+      <span class="pill" id="starsTxt">⭐ ٠</span>
+      <span class="pill" id="stampsTxt">💖 الأختام: ٠</span>
+      <button class="btn" id="sndBtn" type="button">🔊 الصوت: يعمل</button>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="card">
+    <div id="game"></div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <footer class="footer">
+    © ٢٠٢٦ جميع الحقوق محفوظة — إعداد: <strong>الأستاذ عيسى الحربي</strong> • مجمع الجهراء التعليمي
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = "fajr_world_state_v1";
+  var TABS = [
+    {id:"stories", icon:"📖", name:"صندوق القصص"},
+    {id:"patterns", icon:"🎵", name:"الأصوات والأنماط"},
+    {id:"designer", icon:"🎨", name:"المصمم الصغير"},
+    {id:"missions", icon:"🏠", name:"مهام البيت"},
+    {id:"count", icon:"🔢", name:"العدّ باللمس"}
+  ];
+
+  var STORIES = [
+    {
+      title:"رحلة الحديقة",
+      text:"ذهبت فجر إلى الحديقة الجميلة، ورأت فراشة صفراء تطير فوق الورد. كم تفاحة حمراء تريد أن تقطف؟",
+      opts:[{em:"🍎",lbl:"تفاحة واحدة",ok:true},{em:"🚗",lbl:"سيارة سباق",ok:false},{em:"🛋️",lbl:"كنبة",ok:false}]
+    },
+    {
+      title:"مطبخ البيت الدافئ",
+      text:"تساعد فجر في ترتيب السفرة. ما الشيء الذي نضع فيه الحليب اللذيذ؟",
+      opts:[{em:"🥛",lbl:"كوب حليب",ok:true},{em:"👟",lbl:"حذاء",ok:false},{em:"📚",lbl:"دفتر",ok:false}]
+    },
+    {
+      title:"سماء النجوم",
+      text:"في الليل نظرت فجر من النافذة فرأت السماء تلمع. ماذا نرى في السماء ليلاً؟",
+      opts:[{em:"🌙",lbl:"قمر ونجوم",ok:true},{em:"🐟",lbl:"سمكة",ok:false},{em:"🌳",lbl:"شجرة",ok:false}]
+    },
+    {
+      title:"طريق السفر",
+      text:"عندما نسافر بالسيارة، نربط حزام الأمان وننشد معاً. ما الشيء الذي يمشي على الطريق؟",
+      opts:[{em:"🚙",lbl:"سيارة",ok:true},{em:"⛵",lbl:"قارب",ok:false},{em:"🛏️",lbl:"سرير",ok:false}]
+    }
+  ];
+
+  var PATTERNS = [
+    {seq:["☀️","🌙","☀️"], ans:"🌙", opts:["🌙","🍎","🚗"]},
+    {seq:["🍎","🍌","🍎"], ans:"🍌", opts:["🍌","⭐","🐶"]},
+    {seq:["🌸","🌸","🦋"], ans:"🌸", opts:["🌸","🦋","🐟"]},
+    {seq:["⭐","❤️","⭐"], ans:"❤️", opts:["❤️","🌙","🍉"]}
+  ];
+
+  var MISSIONS = [
+    {id:"toys", text:"ترتيب الألعاب في مكانها", em:"🧸"},
+    {id:"plant", text:"سقي النبتة بماء قليل", em:"🌱"},
+    {id:"card", text:"رسم قلب أو وردة جميلة للترحيب", em:"💌"},
+    {id:"teeth", text:"تنظيف الأسنان قبل النوم", em:"🪥"}
+  ];
+
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function rand(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+
+  function loadState(){
+    var base = {stars:0, sound:true, tab:"stories", missions:{}, storyIdx:0, patIdx:0};
+    try{
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if(s && typeof s === "object") base = Object.assign(base, s);
+    }catch(e){}
+    if(!base.missions || typeof base.missions !== "object") base.missions = {};
+    return base;
+  }
+  var state = loadState();
+  var audioCtx = null;
+
+  function saveState(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function beep(freq,dur){
+    if(!state.sound) return;
+    try{
+      if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+    }catch(e){}
+  }
+  function yay(){ beep(523,.12); setTimeout(function(){beep(659,.12);},110); setTimeout(function(){beep(784,.2);},220); }
+  function gentle(){ beep(330,.16); }
+
+  function setMsg(txt, cls){
+    var m = document.getElementById("msg");
+    m.textContent = txt; m.className = "msg" + (cls ? " " + cls : "");
+  }
+
+  function renderTop(){
+    document.getElementById("starsTxt").textContent = "⭐ " + ar(state.stars);
+    var doneCount = Object.keys(state.missions).filter(function(k){ return state.missions[k]; }).length;
+    document.getElementById("stampsTxt").textContent = "💖 الأختام: " + ar(doneCount);
+    document.getElementById("sndBtn").textContent = state.sound ? "🔊 الصوت: يعمل" : "🔇 الصوت: صامت";
+
+    var tabs = document.getElementById("tabs"); tabs.innerHTML = "";
+    TABS.forEach(function(t){
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "tab" + (state.tab === t.id ? " active" : "");
+      b.innerHTML = "<span class='ic'>" + t.icon + "</span><span>" + t.name + "</span>";
+      b.onclick = function(){ state.tab = t.id; setMsg("",""); saveState(); renderTop(); renderGame(); };
+      tabs.appendChild(b);
+    });
+  }
+
+  function renderGame(){
+    var box = document.getElementById("game");
+    var tab = state.tab;
+
+    if(tab === "stories"){
+      var st = STORIES[state.storyIdx % STORIES.length];
+      box.innerHTML = "<div class='q-title'>📖 " + st.title + "</div>"
+        + "<div class='q-story'>" + st.text + "</div>"
+        + "<div class='big-grid' id='opts'></div>";
+      var ob = document.getElementById("opts");
+      st.opts.forEach(function(op){
+        var b = document.createElement("button"); b.type = "button"; b.className = "big-btn";
+        b.innerHTML = "<span class='em'>" + op.em + "</span><span>" + op.lbl + "</span>";
+        b.onclick = function(){
+          if(op.ok){
+            b.classList.add("good"); yay(); state.stars += 1; saveState(); renderTop();
+            setMsg("أحسنتِ يا بطلة! لننتقل للقصة التالية 🌸","ok");
+            setTimeout(function(){ state.storyIdx += 1; setMsg("",""); saveState(); renderGame(); }, 950);
+          }else{
+            b.classList.add("try"); gentle();
+            setMsg("نجرّب مرة ثانية معاً يا فجر 💛","try");
+          }
+        };
+        ob.appendChild(b);
+      });
+
+    }else if(tab === "patterns"){
+      var p = PATTERNS[state.patIdx % PATTERNS.length];
+      box.innerHTML = "<div class='q-title'>🎵 أكملي النمط الجميل:</div>"
+        + "<div class='pattern-row'>" + p.seq.map(function(x){return "<span>"+x+"</span>";}).join("") + "<span class='slot-q'>؟</span></div>"
+        + "<div class='big-grid' id='opts'></div>";
+      var ob = document.getElementById("opts");
+      p.opts.forEach(function(em){
+        var b = document.createElement("button"); b.type = "button"; b.className = "big-btn";
+        b.innerHTML = "<span class='em'>" + em + "</span>";
+        b.onclick = function(){
+          if(em === p.ans){
+            b.classList.add("good"); yay(); state.stars += 1; saveState(); renderTop();
+            setMsg("رائعة جداً! النمط صحيح ⭐","ok");
+            setTimeout(function(){ state.patIdx += 1; setMsg("",""); saveState(); renderGame(); }, 900);
+          }else{
+            b.classList.add("try"); gentle();
+            setMsg("قريب جداً! انظري للترتيب ونجرّب مرة ثانية 🌈","try");
+          }
+        };
+        ob.appendChild(b);
+      });
+
+    }else if(tab === "designer"){
+      var items = [
+        {em:"☁️", name:"غيمة"},
+        {em:"🌸", name:"وردة"},
+        {em:"🦋", name:"فراشة"},
+        {em:"⭐", name:"نجمة"}
+      ];
+      var chosen = items[rand(0, items.length - 1)];
+      var target = rand(2, 5);
+      var count = 0;
+      box.innerHTML = "<div class='q-title'>🎨 ضعي في الحديقة: <span style='color:#0f766e'>" + ar(target) + "</span> " + chosen.name + " (" + chosen.em + ")</div>"
+        + "<div class='stage-box' id='stage'><span style='font-size:18px;color:#64748b'>اضغطي على الزر بالأسفل للإضافة</span></div>"
+        + "<div class='pills'>"
+        + "<button class='btn btn-pink' id='addBtn' type='button'>➕ أضف " + chosen.em + "</button>"
+        + "<button class='btn' id='remBtn' type='button'>➖ احذف واحدة</button>"
+        + "<button class='btn btn-teal' id='chkDes' type='button'>✨ تحقّق</button>"
+        + "</div>";
+      var stage = document.getElementById("stage");
+      function draw(){
+        stage.innerHTML = count ? chosen.em.repeat(count) : "<span style='font-size:18px;color:#64748b'>اضغطي للإضافة</span>";
+      }
+      document.getElementById("addBtn").onclick = function(){ if(count < 10){ count++; beep(480,.06); draw(); } };
+      document.getElementById("remBtn").onclick = function(){ if(count > 0){ count--; beep(360,.06); draw(); } };
+      document.getElementById("chkDes").onclick = function(){
+        if(count === target){
+          yay(); state.stars += 1; saveState(); renderTop();
+          setMsg("ما أجمل تصميمك يا فجر! العدد مضبوط 🎨","ok");
+          setTimeout(function(){ setMsg("",""); renderGame(); }, 1000);
+        }else{
+          gentle();
+          setMsg("الآن لديكِ " + ar(count) + " — نريد " + ar(target) + "، نعدّ معاً!","try");
+        }
+      };
+
+    }else if(tab === "missions"){
+      box.innerHTML = "<div class='q-title'>🏠 مهام فجر السرية للبيت</div>"
+        + "<div style='font-size:15px;font-weight:700;color:#475569;margin-bottom:8px'>اضغطي على المهمة التي أنجزتِها لتحصلي على ختم قلب 💖</div>"
+        + "<div class='mission-list' id='mList'></div>";
+      var ml = document.getElementById("mList");
+      MISSIONS.forEach(function(m){
+        var done = !!state.missions[m.id];
+        var div = document.createElement("div");
+        div.className = "mission-item" + (done ? " done" : "");
+        div.innerHTML = "<span>" + m.em + " " + m.text + "</span><span class='stamp'>" + (done ? "💖" : "⚪") + "</span>";
+        div.onclick = function(){
+          state.missions[m.id] = !state.missions[m.id];
+          if(state.missions[m.id]){ yay(); state.stars += 1; setMsg("أحسنتِ يا بطلة! أخذتِ ختم قلب 💖","ok"); }
+          else setMsg("","");
+          saveState(); renderTop(); renderGame();
+        };
+        ml.appendChild(div);
+      });
+
+    }else if(tab === "count"){
+      var a = rand(1, 6), b = rand(1, 6);
+      while(a === b) b = rand(1, 6);
+      var rightSide = a > b ? "a" : "b";
+      box.innerHTML = "<div class='q-title'>🔢 أي سلة فيها عدد أكبر؟</div>"
+        + "<div class='compare-row'>"
+        + "<div class='cmp-card' id='sideA'><div class='items'>" + "🍓".repeat(a) + "</div><div style='font-weight:900;font-size:18px'>" + ar(a) + "</div></div>"
+        + "<div class='cmp-card' id='sideB'><div class='items'>" + "🍓".repeat(b) + "</div><div style='font-weight:900;font-size:18px'>" + ar(b) + "</div></div>"
+        + "</div>";
+      ["a","b"].forEach(function(side){
+        var el = document.getElementById(side === "a" ? "sideA" : "sideB");
+        el.onclick = function(){
+          if(side === rightSide){
+            el.classList.add("good"); yay(); state.stars += 1; saveState(); renderTop();
+            setMsg("شاطرة جداً! هذه السلة فيها أكثر 🍓","ok");
+            setTimeout(function(){ setMsg("",""); renderGame(); }, 950);
+          }else{
+            el.classList.add("try"); gentle();
+            setMsg("نعدّ الفراولات مرة ثانية بهدوء 💛","try");
+          }
+        };
+      });
+    }
+  }
+
+  document.getElementById("sndBtn").onclick = function(){
+    state.sound = !state.sound; saveState(); renderTop();
+  };
+
+  renderTop();
+  renderGame();
+})();
+</script>
+</body>
+</html>
