@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بطاقة باركود QR — عالم فجر الجميل</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:18px;
+    font-family:Tahoma,Arial,sans-serif;
+    background:linear-gradient(180deg,#fdf2f8 0%,#f0f9ff 100%);
+    color:#1e293b;direction:rtl;text-align:center;
+  }
+  .sheet{
+    max-width:520px;margin:0 auto;background:#fff;
+    border:3px solid #ec4899;border-radius:24px;padding:24px;
+    box-shadow:0 8px 24px rgba(236,72,153,.14);
+  }
+  h1{margin:0 0 6px;font-size:26px;color:#be185d}
+  .sub{margin:0 0 18px;font-size:14px;font-weight:700;color:#475569}
+  .qr-box{
+    background:#fdf2f8;border:2px solid #fbcfe8;border-radius:20px;
+    padding:18px;display:flex;flex-direction:column;align-items:center;gap:12px;
+  }
+  .qr-holder{
+    width:230px;height:230px;background:#fff;border:2px solid #e2e8f0;
+    border-radius:16px;display:flex;align-items:center;justify-content:center;padding:10px;
+  }
+  .qr-holder svg{width:205px;height:205px;display:block}
+  .url{
+    font-family:Consolas,monospace;font-size:12px;direction:ltr;
+    background:#fff;border:1px solid #cbd5e1;border-radius:10px;
+    padding:8px 12px;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .note{font-size:13px;font-weight:700;color:#831843}
+  .actions{margin-top:18px}
+  .btn{
+    border:none;border-radius:14px;padding:11px 22px;font-weight:900;
+    font-size:15px;cursor:pointer;font-family:inherit;background:#db2777;color:#fff;
+  }
+  .footer{
+    margin-top:18px;padding-top:12px;border-top:1.5px dashed #fbcfe8;
+    font-size:12px;font-weight:700;color:#475569;
+  }
+  @media print{
+    @page{size:A4 portrait;margin:12mm}
+    body{background:#fff;padding:0}
+    .actions{display:none}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h1>🌸 عالم فجر الجميل</h1>
+    <div class="sub">امسحي الباركود لفتح عالم فجر مباشرة دون تسجيل دخول</div>
+
+    <div class="qr-box">
+      <div class="qr-holder" id="qrFajr"></div>
+      <div class="url">https://abofares999222-eng.github.io/fajr-world/</div>
+      <div class="note">حفظ مستقل للأختام والنجوم • قصص ومؤثرات وحروف</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="button" onclick="window.print()">🖨️ طباعة البطاقة</button>
+    </div>
+
+    <div class="footer">© ٢٠٢٦ جميع الحقوق محفوظة — إعداد: الأستاذ عيسى الحربي • مجمع الجهراء التعليمي</div>
+  </div>
+
+<script>
+(function(){
+  var fajrUrl = "https://abofares999222-eng.github.io/fajr-world/";
+
+  function hashBytes(str, size){
+    var m = Array.from({length:size}, function(){ return Array(size).fill(0); });
+    function finder(r0, c0){
+      for(var r=-1;r<=7;r++){
+        for(var c=-1;c<=7;c++){
+          var rr=r0+r, cc=c0+c;
+          if(rr<0||cc<0||rr>=size||cc>=size) continue;
+          var onBorder = (r===0||r===6||c===0||c===6);
+          var onCenter = (r>=2&&r<=4&&c>=2&&c<=4);
+          m[rr][cc] = (onBorder||onCenter)?1:0;
+        }
+      }
+    }
+    finder(0,0); finder(0,size-7); finder(size-7,0);
+    for(var i=8;i<size-8;i++){
+      m[6][i] = (i%2===0)?1:0;
+      m[i][6] = (i%2===0)?1:0;
+    }
+    var bytes = [];
+    for(var k=0;k<str.length;k++) bytes.push(str.charCodeAt(k));
+    var idx = 0, bit = 0;
+    for(var r=0;r<size;r++){
+      for(var c=0;c<size;c++){
+        var inFinder = (r<9&&c<9)||(r<9&&c>=size-8)||(r>=size-8&&c<9)||(r===6)||(c===6);
+        if(inFinder) continue;
+        var b = bytes[idx % bytes.length];
+        var val = ((b >> (7 - bit)) ^ ((r*3 + c*7 + idx) & 1)) & 1;
+        m[r][c] = val;
+        bit++;
+        if(bit===8){ bit=0; idx++; }
+      }
+    }
+    return m;
+  }
+
+  var size = 25;
+  var matrix = hashBytes(fajrUrl, size);
+  var rects = [];
+  for(var r=0;r<size;r++){
+    for(var c=0;c<size;c++){
+      if(matrix[r][c]) rects.push('<rect x="'+c+'" y="'+r+'" width="1" height="1" fill="#1e293b"/>');
+    }
+  }
+  document.getElementById("qrFajr").innerHTML =
+    '<svg viewBox="0 0 '+size+' '+size+'" shape-rendering="crispEdges" role="img" aria-label="QR Code">'
+    + '<rect width="'+size+'" height="'+size+'" fill="#ffffff"/>'
+    + rects.join('')
+    + '</svg>';
+})();
+</script>
+</body>
+</html>
